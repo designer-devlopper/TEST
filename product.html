@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product | STARTING AGENCY</title>
+  <meta name="description" content="Product preview before going to Etsy." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .product-page{padding-top:110px}
+    .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:18px;overflow:hidden}
+    .card img{width:100%;height:420px;object-fit:cover;display:block}
+    .info{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:18px;padding:16px;display:grid;gap:12px}
+    .info h1{margin:0;font-size:24px;line-height:1.2}
+    .info p{margin:0;color:rgba(255,255,255,.75)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    @media(max-width:900px){.wrap{grid-template-columns:1fr}.card img{height:320px}}
+  </style>
+</head>
+
+<!-- Zoom Lightbox -->
+<div id="lightbox" class="lightbox" style="display:none">
+  <button type="button" id="lightboxClose" class="lightbox-close">×</button>
+
+  <img id="lightboxImg" alt="">
+
+  <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+</div>
+
+
+
+
+
+<body>
+
+  <header class="nav">
+    <a class="brand" href="shop.html" aria-label="Shop">
+      <img class="brand-logo" src="assets/logo.jpg" alt="STARTING AGENCY logo" />
+    </a>
+
+    <div class="nav-right">
+      <nav class="links" aria-label="Navigation">
+        <a href="index.html#work" data-i18n="nav_work">الأعمال</a>
+        <a href="index.html#services" data-i18n="nav_services">الخدمات</a>
+        <a href="index.html#packages" data-i18n="nav_packages">الباقات</a>
+        <a href="index.html#about" data-i18n="nav_about">من نحن</a>
+        <a href="shop.html" data-i18n="nav_shop">المتجر</a>
+        <a class="btn small" href="index.html#contact" data-i18n="nav_contact_btn">تواصل</a>
+      </nav>
+
+      <div class="lang" aria-label="Language switch">
+        <button class="lang-btn active" type="button" data-lang="ar">AR</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
+
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="section product-page">
+    <div class="container">
+      <div class="wrap">
+        <div class="card product-media">
+           <span id="pBadge" class="product-badge" style="display:none"></span>
+                <img id="pImg" alt="">
+                <div class="thumbs" id="pThumbs"></div>
+          </div>
+
+        <div class="info">
+          
+          <h1 id="pTitle"></h1>
+          <p id="pDesc" data-i18n="product_preview">معاينة سريعة للمنتج قبل الشراء.</p>
+                                      <ul class="product-features">
+                                      <li>📥 تحميل رقمي فوري</li>
+                                      <li>⚡ وصول مباشر بعد الشراء</li>
+                                      <li>🖨️ قابل للطباعة بجودة عالية</li>
+                                      <li>❌ بدون شحن أو انتظار</li>
+                                    </ul>
+                                    <div class="product-proof">
+                                      ⭐⭐⭐⭐⭐ <span>منتج رقمي شائع على Etsy</span>
+                                    </div>
+
+          <div class="actions">
+            <a id="backToShop" class="btn ghost" href="shop.html" data-i18n="product_back">رجوع للمتجر</a>
+            <a id="pEtsy" class="btn" href="#" target="_blank" rel="noopener" data-i18n="product_buy">Buy on Etsy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="foot-left" data-i18n="foot_left">STARTING AGENCY 2026 ©</div>
+
+      <div class="foot-center">
+        <img class="foot-logo" src="assets/logo.jpg" alt="STARTING AGENCY" />
+      </div>
+
+      <div class="foot-right">
+        <button class="top-btn" id="toTop" type="button" data-i18n="to_top">⬆ العودة للأعلى</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+  function renderProduct() {
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+    const lang = localStorage.getItem("lang") || "ar";
+
+    const list =
+      (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS))
+        ? PRODUCTS
+        : [];
+    const p = list.find(x => String(x.id) === String(id));
+
+    const titleEl = document.getElementById("pTitle");
+    const imgEl = document.getElementById("pImg");
+    const descEl = document.getElementById("pDesc");
+    const etsyEl = document.getElementById("pEtsy");
+    const badgeEl = document.getElementById("pBadge");
+
+    if (!p) {
+      titleEl.textContent =
+        (window.i18n && i18n[lang] && i18n[lang].product_not_found)
+          ? i18n[lang].product_not_found
+          : "المنتج غير موجود";
+      imgEl.removeAttribute("src");
+      imgEl.alt = "";
+      etsyEl.style.display = "none";
+      descEl.textContent = "";
+      if (badgeEl) badgeEl.style.display = "none";
+      return;
+    }
+
+    // ===== البيانات الأساسية =====
+    titleEl.textContent = p.title;
+    etsyEl.href = p.url;
+    etsyEl.style.display = "";
+
+    const mainImg = imgEl;
+const thumbsEl = document.getElementById("pThumbs");
+
+let images = [];
+
+if (p.galleryFolder) {
+  let index = 1;
+  const maxTry = 20;
+
+  function tryLoad() {
+    if (index > maxTry) {
+      finalize();
+      return;
+    }
+
+    const src = `assets/products/${p.galleryFolder}/${index}.jpg`;
+    const testImg = new Image();
+
+    testImg.onload = () => {
+      images.push(src);
+      index++;
+      tryLoad();
+    };
+
+    testImg.onerror = () => {
+      finalize();
+    };
+
+    testImg.src = src;
+  }
+
+  function finalize() {
+    if (!images.length) images = [p.img];
+
+    mainImg.src = images[0];
+    mainImg.alt = p.title;
+
+    if (thumbsEl) {
+      thumbsEl.innerHTML = images.map((src, i) => `
+        <img src="${src}" class="${i === 0 ? "active" : ""}">
+      `).join("");
+
+      thumbsEl.querySelectorAll("img").forEach((img, i) => {
+        img.addEventListener("click", () => {
+          mainImg.src = images[i];
+          thumbsEl.querySelectorAll("img").forEach(x => x.classList.remove("active"));
+          img.classList.add("active");
+        });
+      });
+    }
+  }
+
+  tryLoad();
+} else {
+  mainImg.src = p.img;
+  mainImg.alt = p.title;
+} 
+    const desc =
+      (lang === "ar" ? (p.desc_ar || p.desc) : (p.desc_en || p.desc)) ||
+      ((window.i18n && i18n[lang] && i18n[lang].product_preview)
+        ? i18n[lang].product_preview
+        : "Quick preview.");
+    descEl.textContent = desc;
+
+    // ===== BADGE (الجزء الناقص المهم) =====
+    if (badgeEl) {
+      if (p.badge) {
+        badgeEl.textContent =
+          p.badge === "bestseller" ? "🔥 Bestseller" : "🆕 New";
+        badgeEl.className = "product-badge " + p.badge;
+        badgeEl.style.display = "inline-block";
+      } else {
+        badgeEl.style.display = "none";
+      }
+    }
+  }
+
+  // ===== استدعاء أولي =====
+  renderProduct();
+
+  // ===== إعادة الرسم عند تغيير اللغة =====
+  document.addEventListener("languageChanged", renderProduct);
+</script>
+
+</body>
+</html>

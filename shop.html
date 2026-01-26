@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop | STARTING AGENCY</title>
+  <meta name="description" content="STARTING AGENCY Shop — browse products with preview before going to Etsy." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- NAV (same style as main site) -->
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Home">
+      <img class="brand-logo" src="assets/logo.jpg" alt="STARTING AGENCY logo" />
+    </a>
+
+    <div class="nav-right">
+      <nav class="links" aria-label="Navigation">
+        <a href="index.html#work" data-i18n="nav_work">الأعمال</a>
+        <a href="index.html#services" data-i18n="nav_services">الخدمات</a>
+        <a href="index.html#packages" data-i18n="nav_packages">الباقات</a>
+        <a href="index.html#about" data-i18n="nav_about">من نحن</a>
+        <a href="shop.html" class="active-link" data-i18n="nav_shop">المتجر</a>
+        <a class="btn small" href="index.html#contact" data-i18n="nav_contact_btn">تواصل</a>
+      </nav>
+
+      <div class="lang" aria-label="Language switch">
+        <button class="lang-btn active" type="button" data-lang="ar">AR</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
+
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="section shop page-top">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="shop_h">المتجر</h2>
+          <p class="muted" data-i18n="shop_sub">تصفح منتجاتي على Etsy — الصور هنا مرتبطة مباشرة من Etsy.</p>
+        </div>
+      </div>
+
+      <div class="shop-controls">
+        <input id="shopSearch" type="search" data-i18n-placeholder="shop_search" placeholder="ابحث عن منتج..." />
+
+        <div class="filters" role="tablist" aria-label="Shop filters">
+          <button class="chipbtn active" data-shop-filter="all" type="button" data-i18n="shop_filter_all">الكل</button>
+          <button class="chipbtn" data-shop-filter="planner" type="button" data-i18n="shop_filter_planner">بلانرات</button>
+          <button class="chipbtn" data-shop-filter="wall" type="button" data-i18n="shop_filter_wall">لوحات</button>
+          <button class="chipbtn" data-shop-filter="coloring" type="button" data-i18n="shop_filter_coloring">كتب تلوين</button>
+        </div>
+      </div>
+
+      <!-- Rendered by script.js from PRODUCTS in products.js -->
+      <div id="productsGrid" class="products-grid"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="foot-left" data-i18n="foot_left">STARTING AGENCY 2026 ©</div>
+
+      <div class="foot-center">
+        <img class="foot-logo" src="assets/logo.jpg" alt="STARTING AGENCY" />
+      </div>
+
+      <div class="foot-right">
+        <button class="top-btn" id="toTop" type="button" data-i18n="to_top">⬆ العودة للأعلى</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

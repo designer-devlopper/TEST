@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STARTING AGENCY — Branding Identity</title>
+  <meta name="description" content="STARTING AGENCY — وكالة هوية بصرية فاخرة بلمسة إبداعية." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <a class="brand" href="#home" aria-label="Home">
+      <img class="brand-logo" src="assets/logo.jpg" alt="STARTING AGENCY logo" />
+    </a>
+
+    <div class="nav-right">
+      <nav class="links" aria-label="Navigation">
+        <a href="#work" data-i18n="nav_work">الأعمال</a>
+        <a href="#services" data-i18n="nav_services">الخدمات</a>
+        <a href="#packages" data-i18n="nav_packages">الباقات</a>
+        <a href="#about" data-i18n="nav_about">من نحن</a>
+        <a href="shop.html" data-i18n="nav_shop">المتجر</a>
+        <a class="btn small" href="#contact" data-i18n="nav_contact_btn">تواصل</a>
+      </nav>
+
+      <div class="lang" aria-label="Language switch">
+        <button class="lang-btn active" type="button" data-lang="ar">AR</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
+
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="pill" data-i18n="pill">✨ Luxury / Premium • Creative / Colorful</p>
+        <h1 data-i18n="hero_title">نصنع <span class="grad">هوية بصرية</span> ترفع قيمة علامتك.</h1>
+        <p class="sub" data-i18n="hero_sub">
+          STARTING AGENCY تساعدك على انطلاقة قوية عبر تصميم شعار وهوية متكاملة (ألوان، خطوط، دليل استخدام) بأسلوب فاخر ولمسات إبداعية.
+        </p>
+
+        <div class="cta">
+          <a class="btn" href="#work" data-i18n="cta_work">شاهد الأعمال</a>
+          <a class="btn ghost" href="#contact" data-i18n="cta_quote">اطلب عرض سعر</a>
+        </div>
+
+        <div class="trust">
+          <div class="chip" data-i18n="trust_1">✅ تسليم سريع</div>
+          <div class="chip" data-i18n="trust_2">✅ تعديلات مرنة</div>
+          <div class="chip" data-i18n="trust_3">✅ ملفات المصدر</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <div class="hero-card-title" data-i18n="qr_title">تواصل سريع</div>
+          <div class="hero-card-sub" data-i18n="qr_sub">امسح الرمز أو اضغط الزر للتواصل عبر واتساب</div>
+        </div>
+
+        <div class="qr-wrap">
+          <img class="qr" src="assets/qr.png" alt="QR WhatsApp" />
+        </div>
+
+        <div class="hero-card-bottom">
+          <a class="btn small wide" id="waBtnTop" href="https://wa.me/212635609404" target="_blank" rel="noopener"
+             data-i18n="wa_now">تواصل واتساب الآن</a>
+          <a class="btn small ghost wide" href="#contact" data-i18n="wa_alt">أرسل تفاصيل مشروعك</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- WORK -->
+  <section id="work" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="work_h">أعمال مختارة</h2>
+          <p class="muted" data-i18n="work_sub">نماذج من أعمالي السابقة — سيتم تنظيمها بأسلوب فاخر داخل بورتفوليو الوكالة.</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Work filters">
+          <button class="chipbtn active" data-filter="all" type="button" data-i18n="filter_all">الكل</button>
+          <button class="chipbtn" data-filter="logo" type="button" data-i18n="filter_logo">شعارات</button>
+          <button class="chipbtn" data-filter="identity" type="button" data-i18n="filter_identity">هوية</button>
+          <button class="chipbtn" data-filter="social" type="button" data-i18n="filter_social">سوشيال</button>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card" data-tag="identity">
+          <img src="assets/work-1.jpg" alt="Badge mockup" />
+          <div class="work-body">
+            <h3 data-i18n="w1_t">تصميم بادج موظف</h3>
+            <p data-i18n="w1_d">بادج احترافي يسهّل التعريف بالموظف ويعزز مصداقية العلامة.</p>
+            <div class="meta" data-i18n="w1_m">Identity • Mockup</div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="social">
+          <img src="assets/work-2.jpg" alt="Instagram post" />
+          <div class="work-body">
+            <h3 data-i18n="w2_t">بوست إنستاغرام</h3>
+            <p data-i18n="w2_d">تصميم منشور إعلاني مناسب للتسويق عبر منصات التواصل.</p>
+            <div class="meta" data-i18n="w2_m">Social • Post</div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="identity">
+          <img src="assets/work-3.png" alt="Banner design" />
+          <div class="work-body">
+            <h3 data-i18n="w3_t">بانر للهوية</h3>
+            <p data-i18n="w3_d">بانر يعكس الهوية ويجذب الانتباه في المعارض والواجهات.</p>
+            <div class="meta" data-i18n="w3_m">Identity • Banner</div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="identity">
+          <img src="assets/work-4.jpg" alt="Program banner" />
+          <div class="work-body">
+            <h3 data-i18n="w4_t">تصميم بنر إعلاني</h3>
+            <p data-i18n="w4_d">بنر احترافي بتكوين بصري متوازن ومناسب للحملات.</p>
+            <div class="meta" data-i18n="w4_m">Identity • Campaign</div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="social">
+          <img src="assets/work-5.jpg" alt="Banner design" />
+          <div class="work-body">
+            <h3 data-i18n="w5_t">تصميم بانر سوشيال</h3>
+            <p data-i18n="w5_d">بانر جاهز للنشر بمقاس مناسب وبأسلوب حديث.</p>
+            <div class="meta" data-i18n="w5_m">Social • Banner</div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="social">
+          <img src="assets/work-6.jpg" alt="Webinar design" />
+          <div class="work-body">
+            <h3 data-i18n="w6_t">تصميم إعلان ويبинар</h3>
+            <p data-i18n="w6_d">تصميم دعائي منظم مع تسلسل بصري واضح للمعلومات.</p>
+            <div class="meta" data-i18n="w6_m">Social • Event</div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="identity">
+          <img src="assets/work-7.jpg" alt="Stationery mockup" />
+          <div class="work-body">
+            <h3 data-i18n="w7_t">تطبيقات هوية (Stationery)</h3>
+            <p data-i18n="w7_d">عناصر مطبوعة (بطاقة/ورق رسمي) بأسلوب راقٍ.</p>
+            <div class="meta" data-i18n="w7_m">Identity • Print</div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="identity">
+          <img src="assets/work-8.jpg" alt="Gold business card" />
+          <div class="work-body">
+            <h3 data-i18n="w8_t">بزنس كارد فاخر</h3>
+            <p data-i18n="w8_d">تصميم بطاقة بطابع ذهبي يعكس الفخامة والثقة.</p>
+            <div class="meta" data-i18n="w8_m">Identity • Business Card</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section alt">
+    <div class="container">
+      <h2 data-i18n="srv_h">الخدمات</h2>
+      <p class="muted" data-i18n="srv_sub">نحوّل فكرتك إلى نظام بصري جاهز للنشر والطباعة.</p>
+
+      <div class="grid">
+        <div class="feature">
+          <h3 data-i18n="srv1_t">تصميم شعار فاخر</h3>
+          <p data-i18n="srv1_d">فكرة أصلية + نسخ متعددة + ألوان متناسقة + تسليم بجودة عالية.</p>
+        </div>
+        <div class="feature">
+          <h3 data-i18n="srv2_t">هوية بصرية كاملة</h3>
+          <p data-i18n="srv2_d">ألوان + خطوط + باترن + دليل استخدام + تطبيقات (كرت/بادج/بنرات...).</p>
+        </div>
+        <div class="feature">
+          <h3 data-i18n="srv3_t">تصاميم سوشيال ميديا</h3>
+          <p data-i18n="srv3_d">قوالب منشورات وستوري متناسقة مع هوية العلامة.</p>
+        </div>
+        <div class="feature">
+          <h3 data-i18n="srv4_t">تصميم موقع تعريفي</h3>
+          <p data-i18n="srv4_d">موقع سريع ومتجاوب (HTML/CSS/JS) وتسليم الملفات الأصلية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="section">
+    <div class="container">
+      <h2 data-i18n="pkg_h">الباقات</h2>
+      <p class="muted" data-i18n="pkg_sub">ضع أسعارك الحقيقية هنا لاحقًا—الباقات جاهزة للتعديل.</p>
+
+      <div class="pricing">
+        <div class="price-card">
+          <div class="price-top">
+            <div class="price-name" data-i18n="p1_name">Starter</div>
+            <div class="price-tag" data-i18n="p1_tag">انطلاقة</div>
+          </div>
+          <div class="price-body">
+            <ul>
+              <li data-i18n="p1_1">شعار واحد + نسخ متعددة</li>
+              <li data-i18n="p1_2">لوحة ألوان وخطوط</li>
+              <li data-i18n="p1_3">تعديلان</li>
+              <li data-i18n="p1_4">ملفات PNG/JPG</li>
+            </ul>
+          </div>
+          <a class="btn ghost wide" href="#contact" data-i18n="p_btn">اطلبها</a>
+        </div>
+
+        <div class="price-card hot">
+          <div class="price-top">
+            <div class="price-name" data-i18n="p2_name">Premium</div>
+            <div class="price-tag" data-i18n="p2_tag">الأكثر طلبًا</div>
+          </div>
+          <div class="price-body">
+            <ul>
+              <li data-i18n="p2_1">شعار + دليل مصغر</li>
+              <li data-i18n="p2_2">هوية (ألوان/خطوط/باترن)</li>
+              <li data-i18n="p2_3">تطبيقات (كرت + بروفايل)</li>
+              <li data-i18n="p2_4">تعديلات أكثر</li>
+              <li data-i18n="p2_5">ملفات المصدر عند الطلب</li>
+            </ul>
+          </div>
+          <a class="btn wide" href="#contact" data-i18n="p_btn2">اطلبها</a>
+        </div>
+
+        <div class="price-card">
+          <div class="price-top">
+            <div class="price-name" data-i18n="p3_name">Agency</div>
+            <div class="price-tag" data-i18n="p3_tag">كامل</div>
+          </div>
+          <div class="price-body">
+            <ul>
+              <li data-i18n="p3_1">هوية كاملة + دليل شامل</li>
+              <li data-i18n="p3_2">حزمة سوشيال (قوالب)</li>
+              <li data-i18n="p3_3">تطبيقات متعددة</li>
+              <li data-i18n="p3_4">جاهزة للطباعة والنشر</li>
+            </ul>
+          </div>
+          <a class="btn ghost wide" href="#contact" data-i18n="p_btn3">اطلبها</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section alt">
+    <div class="container about">
+      <div class="about-card">
+        <h2 data-i18n="about_h">من نحن</h2>
+        <p class="muted" data-i18n="about_p">
+          STARTING AGENCY تمثل خبرة في التصميم الجرافيكي وتطوير المواقع وكتابة المحتوى. نعمل على تحويل أفكارك إلى هوية بصرية متناسقة
+          (شعار، بزنس كارد، بادج، أوراق مراسلات، بنرات…) مع إخراج احترافي وموكابات جذابة.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Logo Design</span>
+          <span class="tag">Brand Identity</span>
+          <span class="tag">Mockups</span>
+          <span class="tag">Web</span>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <h3 data-i18n="about2_h">ماذا يميزنا؟</h3>
+        <ul class="list">
+          <li data-i18n="about2_1"><span>فهم الفكرة:</span> تحليل سريع ومتقن لاحتياج المشروع</li>
+          <li data-i18n="about2_2"><span>تسليم:</span> ملفات منظمة وصيغ متعددة</li>
+          <li data-i18n="about2_3"><span>تعديلات:</span> حتى رضا العميل</li>
+          <li data-i18n="about2_4"><span>التزام:</span> احترام الموعد المتفق عليه</li>
+        </ul>
+        <a class="btn small wide" href="#contact" data-i18n="about_cta">ابدأ مشروعك</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container contact">
+      <div>
+        <h2 data-i18n="c_h">تواصل</h2>
+        <p class="muted" data-i18n="c_sub">اكتب بياناتك وسنرجع لك عبر واتساب أو البريد.</p>
+
+        <form class="form" id="contactForm">
+          <div class="row">
+            <label>
+              <span data-i18n="f_name">الاسم</span>
+              <input type="text" name="name" data-i18n-placeholder="ph_name" placeholder="اسمك" required />
+            </label>
+
+            <label>
+              <span data-i18n="f_email">الإيميل</span>
+              <input type="email" name="email" data-i18n-placeholder="ph_email" placeholder="you@email.com" required />
+            </label>
+          </div>
+
+          <label>
+            <span data-i18n="f_whatsapp">واتساب</span>
+            <input type="tel" name="whatsapp" data-i18n-placeholder="ph_whatsapp" placeholder="+212 6xx xxx xxx" required />
+          </label>
+
+          <label>
+            <span data-i18n="f_msg">تفاصيل المشروع</span>
+            <textarea name="message" rows="5" data-i18n-placeholder="ph_msg" placeholder="نوع النشاط، المطلوب، الموعد..." required></textarea>
+          </label>
+
+          <button class="btn" type="submit" data-i18n="f_send">إرسال</button>
+          <p class="note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="contact-side">
+        <div class="contact-card">
+          <div class="contact-title" data-i18n="c_wa_h">واتساب</div>
+          <div class="contact-sub" data-i18n="c_wa_sub">امسح QR أو اضغط للتواصل</div>
+          <div class="qr-mini">
+            <img src="assets/qr.png" alt="QR WhatsApp" />
+          </div>
+          <a class="btn small wide" id="waBtnContact" href="https://wa.me/212635609404" target="_blank" rel="noopener"
+             data-i18n="wa_now">تواصل واتساب الآن</a>
+          <div class="contact-foot muted" data-i18n="c_wa_note">
+            رقم الواتساب: +212 635 609 404
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="foot-left" data-i18n="foot_left">STARTING AGENCY 2026 ©</div>
+
+      <div class="foot-center">
+        <img class="foot-logo" src="assets/logo.jpg" alt="STARTING AGENCY" />
+      </div>
+
+      <div class="foot-right">
+        <button class="top-btn" id="toTop" type="button" data-i18n="to_top">⬆ العودة للأعلى</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
